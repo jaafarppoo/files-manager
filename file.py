@@ -53,39 +53,39 @@ def ren():
     print(f"{Fore.LIGHTBLUE_EX}new name?{Style.RESET_ALL}")
     new = input(">>")
     os.rename(pro, new)
-
+#فتح برنامج نانو
 def crf():
     os.system('nano')
-
+#نقل الملف
 def mo():
     print(f"{Fore.LIGHTBLUE_EX}name folder?{Style.RESET_ALL}")
     pro = input(">>")
     print(f"{Fore.LIGHTBLUE_EX}path?{Style.RESET_ALL}")
     pa = input(">>")
     shutil.move(pro, pa)
-
+#نسخ الملف/مجلد
 def co():
     print(f"{Fore.LIGHTBLUE_EX}name folder?{Style.RESET_ALL}")
     pro = input(">>")
     print(f"{Fore.LIGHTBLUE_EX}path?{Style.RESET_ALL}")
     pa = input(">>")
     shutil.copy(pro, pa)
-
+#فتح ملف
 def op():
     print(f"{Fore.LIGHTBLUE_EX}name file to open?{Style.RESET_ALL}")
     pro = input(">>")
     os.system(f'xdg-open {pro}')
-
+#فتح ملف باستخدام نانو
 def opn():
     print(f"{Fore.LIGHTBLUE_EX}name file to open?{Style.RESET_ALL}")
     pro = input(">>")
     os.system(f'nano {pro}')
-
+#صنع ملف مضغوط
 def mz():
     print(f"{Fore.LIGHTBLUE_EX}name folder to make zip?{Style.RESET_ALL}")
     pro = input(">>")
     shutil.make_archive(pro, format='zip', root_dir=pro)
-
+#فك ملف مضغوط
 def opz():
     print(f"{Fore.LIGHTBLUE_EX}name zip to opren?{Style.RESET_ALL}")
     pro = input(">>")
