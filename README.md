@@ -1,4 +1,4 @@
-# files-program
+# files-manager
 This is a file management program built using Python. It allows you to browse files, create new files or folders, and both create and extract compressed (zipped) files.  
 
 ## Note:
