@@ -1,11 +1,11 @@
 import os,shutil
 from colorama import *
-#شاشة البدء
+
 def screen():
     print(f"{Fore.BLUE}====================================={Style.RESET_ALL}")
     print(f"{Fore.BLUE}============{Fore.YELLOW}file manager{Fore.BLUE}============={Style.RESET_ALL}")
     print(f"{Fore.BLUE}====================================={Style.RESET_ALL}")
-#الخيارات
+
 def opitions():
     print(f"{Fore.BLUE}[1]{Fore.WHITE}list fils{Style.RESET_ALL}")
     print(f"{Fore.BLUE}[2]{Fore.WHITE}change folder{Style.RESET_ALL}")
@@ -21,12 +21,16 @@ def opitions():
     print(f"{Fore.BLUE}[12]{Fore.WHITE}open zip{Style.RESET_ALL}")
     print(f"{Fore.BLUE}[13]{Fore.WHITE}help{Style.RESET_ALL}")
     print(f"{Fore.BLUE}[14]{Fore.WHITE}exit{Style.RESET_ALL}")
-#تغيير عمل المجلد
+
 def ch():
-    print(f"{Fore.LIGHTBLUE_EX}were did you go?{Style.RESET_ALL}")
-    pro = input(">>")
-    os.chdir(pro)
-#عرض الملفات
+    try:
+        print(f"{Fore.LIGHTBLUE_EX}were did you go?{Style.RESET_ALL}")
+        pro = input(">>")
+        os.chdir(pro)
+    except FileNotFoundError:
+        print(f"{Fore.RED}the file is not found{Style.RESET_ALL}")
+    
+
 def li():
     items = sorted(os.listdir())
     if not items:
@@ -36,60 +40,89 @@ def li():
             print(f"{Fore.GREEN}[dir]{name}{Style.RESET_ALL}")
         else:
             print(f"{Fore.LIGHTGREEN_EX}[file]{name}{Style.RESET_ALL}")
-#صنع مجلد جديد
+
 def cr():
     print(f"{Fore.LIGHTBLUE_EX}name folder?{Style.RESET_ALL}")
     pro = input(">>")
-    os.mkdir(pro)
-#حذف مجلد او ملف
+    try:
+        os.mkdir(pro)
+    except FileExistsError:
+        print(f"{Fore.RED}the file is exists{Style.RESET_ALL}")
+
+
 def rem():
     print(f"{Fore.LIGHTBLUE_EX}name folder/file to remove folder?{Style.RESET_ALL}")
     pro = input(">>")
-    os.remove(pro)
-#إعادة تسمية
+    try:
+        shutil.rmtree(pro)
+    except FileNotFoundError:
+        print(f"{Fore.RED}the file is not found{Style.RESET_ALL}")
+
+
 def ren():
     print(f"{Fore.LIGHTBLUE_EX}name folder/file to rename folder?{Style.RESET_ALL}")
     pro = input(">>")
     print(f"{Fore.LIGHTBLUE_EX}new name?{Style.RESET_ALL}")
     new = input(">>")
-    os.rename(pro, new)
-#فتح برنامج نانو
+    try:
+        os.rename(pro, new)
+    except FileNotFoundError:
+        print(f"{Fore.RED}the file is not found{Style.RESET_ALL}")
+
+
+
 def crf():
     os.system('nano')
-#نقل الملف
+
 def mo():
     print(f"{Fore.LIGHTBLUE_EX}name folder?{Style.RESET_ALL}")
     pro = input(">>")
     print(f"{Fore.LIGHTBLUE_EX}path?{Style.RESET_ALL}")
     pa = input(">>")
-    shutil.move(pro, pa)
-#نسخ الملف/مجلد
+    try:
+        shutil.move(pro, pa)
+    except FileNotFoundError:
+        print(f"{Fore.RED}the file is not found{Style.RESET_ALL}")
+
+
+
 def co():
     print(f"{Fore.LIGHTBLUE_EX}name folder?{Style.RESET_ALL}")
     pro = input(">>")
-    print(f"{Fore.LIGHTBLUE_EX}path?{Style.RESET_ALL}")
+    print(f"{Fore.LIGHTBLUE_EX}new name?{Style.RESET_ALL}")
     pa = input(">>")
-    shutil.copy(pro, pa)
-#فتح ملف
+    try:
+        shutil.copytree(pro, pa)
+    except FileExistsError:
+        print(f"{Fore.RED}the file is exists{Style.RESET_ALL}")
+
+
 def op():
     print(f"{Fore.LIGHTBLUE_EX}name file to open?{Style.RESET_ALL}")
     pro = input(">>")
     os.system(f'xdg-open {pro}')
-#فتح ملف باستخدام نانو
+
 def opn():
     print(f"{Fore.LIGHTBLUE_EX}name file to open?{Style.RESET_ALL}")
     pro = input(">>")
     os.system(f'nano {pro}')
-#صنع ملف مضغوط
+
 def mz():
     print(f"{Fore.LIGHTBLUE_EX}name folder to make zip?{Style.RESET_ALL}")
     pro = input(">>")
-    shutil.make_archive(pro, format='zip', root_dir=pro)
-#فك ملف مضغوط
+    try:
+        shutil.make_archive(pro, format='zip', root_dir=pro)
+    except FileNotFoundError:
+        print(f"{Fore.RED}the folder is not found{Style.RESET_ALL}")
+
 def opz():
     print(f"{Fore.LIGHTBLUE_EX}name zip to opren?{Style.RESET_ALL}")
     pro = input(">>")
-    shutil.unpack_archive(filename=pro)
+    try:
+        shutil.unpack_archive(filename=pro)
+    except FileNotFoundError:
+        print(f"{Fore.RED}the zip is not found{Style.RESET_ALL}")
+
 
 screen()
 opitions()
