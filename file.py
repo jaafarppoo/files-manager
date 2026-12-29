@@ -95,32 +95,38 @@ screen()
 opitions()
 while True:
     print(f"{Fore.MAGENTA}path: {os.getcwd()}{Style.RESET_ALL}")
-    pro = int(input(">>"))
-    if pro == 1:
-        li()
-    elif pro == 2:
-        ch()
-    elif pro == 3:
-        cr()
-    elif pro == 4:
-        crf()
-    elif pro == 5:
-        rem()
-    elif pro == 6:
-        mo()
-    elif pro == 7:
-        co()
-    elif pro == 8:
-        op()
-    elif pro == 9:
-        opn()
-    elif pro == 10:
-        ren()
-    elif pro == 11:
-        mz()
-    elif pro == 12:
-        opz()
-    elif pro == 13:
-        opitions()
-    elif pro == 14:
-        break
+    try:
+        pro = int(input(">>"))
+    except ValueError:
+        print(f"{Fore.RED}Erorr, enter number not string{Style.RESET_ALL}")
+    else:
+        if pro == 1:
+            li()
+        elif pro == 2:
+            ch()
+        elif pro == 3:
+            cr()
+        elif pro == 4:
+            crf()
+        elif pro == 5:
+            rem()
+        elif pro == 6:
+            mo()
+        elif pro == 7:
+            co()
+        elif pro == 8:
+            op()
+        elif pro == 9:
+            opn()
+        elif pro == 10:
+            ren()
+        elif pro == 11:
+            mz()
+        elif pro == 12:
+            opz()
+        elif pro == 13:
+            opitions()
+        elif pro == 14:
+            break
+        else:
+            print(f"{Fore.RED}erorr{Style.RESET_ALL}")
