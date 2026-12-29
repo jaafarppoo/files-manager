@@ -6,4 +6,4 @@ This is a file management program built using Python. It allows you to browse fi
 
 -This code works only on Linux; support for Windows and Mac will be added later in a separate version.
 
--If you are using the code on an Android phone, use the Termux app.
+-If you are using the code on an Android phone, use the `Termux` app.
