@@ -1,4 +1,4 @@
-import os,shutil
+import os,shutil,subprocess
 from colorama import *
 
 def screen():
@@ -20,7 +20,8 @@ def opitions():
     print(f"{Fore.BLUE}[11]{Fore.WHITE}make zip{Style.RESET_ALL}")
     print(f"{Fore.BLUE}[12]{Fore.WHITE}open zip{Style.RESET_ALL}")
     print(f"{Fore.BLUE}[13]{Fore.WHITE}help{Style.RESET_ALL}")
-    print(f"{Fore.BLUE}[14]{Fore.WHITE}exit{Style.RESET_ALL}")
+    print(f"{Fore.BLUE}[14]{Fore.WHITE}print by printer{Style.RESET_ALL}")
+    print(f"{Fore.BLUE}[15]{Fore.WHITE}exit{Style.RESET_ALL}")
 
 def ch():
     try:
@@ -123,6 +124,17 @@ def opz():
     except FileNotFoundError:
         print(f"{Fore.RED}the zip is not found{Style.RESET_ALL}")
 
+def pr():
+    print(f"{Fore.LIGHTBLUE_EX}name file to print?{Style.RESET_ALL}")
+    pro = input(">>")
+    print(f"{Fore.LIGHTBLUE_EX}name printer to print?{Style.RESET_ALL}")
+    os.system('lpstat -p')
+    pt = input(">>")
+    print(f"{Fore.LIGHTBLUE_EX}paper model?{Style.RESET_ALL}")
+    m = input(">>")
+    subprocess.run(["lp","-d",pt,"-o",f"model={m}","-o","fit-to-page",pro])
+
+
 
 screen()
 opitions()
@@ -160,6 +172,8 @@ while True:
         elif pro == 13:
             opitions()
         elif pro == 14:
+            pr()
+        elif pro == 15:
             break
         else:
             print(f"{Fore.RED}erorr{Style.RESET_ALL}")
